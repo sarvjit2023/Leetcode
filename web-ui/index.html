@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetCode Unique Questions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="file-warning" class="warning-banner hidden"></div>
+  <div class="app-shell">
+    <aside class="questions-column">
+      <div class="questions-header">
+        <p class="small-label">Unique Questions</p>
+        <div class="questions-summary">
+          <div class="summary-item">
+            <span>Total Entries</span>
+            <strong id="total-entries">0</strong>
+          </div>
+          <div class="summary-item">
+            <span>Unique Questions</span>
+            <strong id="unique-count">0</strong>
+          </div>
+          <div class="summary-item">
+            <span>Total Companies</span>
+            <strong id="total-companies">0</strong>
+          </div>
+          <div class="summary-item">
+            <span>Easy</span>
+            <strong id="stat-easy">0</strong>
+          </div>
+          <div class="summary-item">
+            <span>Medium</span>
+            <strong id="stat-medium">0</strong>
+          </div>
+          <div class="summary-item">
+            <span>Hard</span>
+            <strong id="stat-hard">0</strong>
+          </div>
+        </div>
+      </div>
+      <div class="questions-search">
+        <div class="questions-filters">
+          <input id="unique-search" placeholder="Search by ID, title, company, difficulty..." />
+          <select id="difficulty-filter">
+            <option value="all">All difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-note">Each question includes company tags for every employer where it appears.</div>
+      <div class="unique-table-wrapper">
+        <table id="unique-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Difficulty</th>
+              <th>Acceptance</th>
+              <th>Frequency</th>
+              <th>Companies</th>
+            </tr>
+          </thead>
+          <tbody id="unique-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="unique-pagination">
+        <button id="unique-prev">Prev</button>
+        <span id="unique-page-info"></span>
+        <button id="unique-next">Next</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal for expanded companies view -->
+  <div id="companies-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-question-title">Companies</h3>
+        <button id="modal-close" class="modal-close-btn">✕</button>
+      </div>
+      <div id="modal-companies" class="modal-companies-grid"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
